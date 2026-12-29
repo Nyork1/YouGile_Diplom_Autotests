@@ -2,6 +2,8 @@ import os
 import allure
 import requests
 from dotenv import load_dotenv
+import uuid
+
 
 load_dotenv()
 
@@ -32,10 +34,11 @@ def test_api_create_project() -> None:
 @allure.title("API-02: Получение проекта по ID")
 @allure.severity(allure.severity_level.NORMAL)
 def test_api_get_project_by_id() -> None:
+    title = f"Project For Get {uuid.uuid4().hex[:6]}"
     with allure.step("Создать проект для проверки получения"):
         create_resp = requests.post(
             BASE_URL,
-            json={"title": "Project For Get"},
+            json={"title": title},
             headers=HEADERS,
         )
         project_id: str = create_resp.json()["id"]
@@ -46,17 +49,19 @@ def test_api_get_project_by_id() -> None:
     with allure.step("Проверить статус-код 200 и название проекта"):
         assert response.status_code == 200
         assert response.json()["id"] == project_id
-        assert response.json()["title"] == "Project For Get"
+        assert response.json()["title"] == title
 
 
 @allure.feature("API: Управление проектами")
 @allure.title("API-03: Изменение названия проекта")
 @allure.severity(allure.severity_level.NORMAL)
 def test_api_update_project() -> None:
+    old_title = f"Old API Title {uuid.uuid4().hex[:6]}"
+    new_title = f"New API Title {uuid.uuid4().hex[:6]}"
     with allure.step("Создать проект для последующего редактирования"):
         create_resp = requests.post(
             BASE_URL,
-            json={"title": "Old API Title"},
+            json={"title": old_title},
             headers=HEADERS,
         )
         project_id: str = create_resp.json()["id"]
@@ -64,14 +69,14 @@ def test_api_update_project() -> None:
     with allure.step("Отправить PUT-запрос с новым названием"):
         response = requests.put(
             f"{BASE_URL}/{project_id}",
-            json={"title": "New API Title"},
+            json={"title": new_title},
             headers=HEADERS,
         )
 
     with allure.step("Проверить статус-код 200 и обновлённое название"):
         assert response.status_code == 200
         get_resp = requests.get(f"{BASE_URL}/{project_id}", headers=HEADERS)
-        assert get_resp.json()["title"] == "New API Title"
+        assert get_resp.json()["title"] == new_title
 
 
 @allure.feature("API: Управление проектами")
