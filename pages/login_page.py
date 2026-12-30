@@ -2,13 +2,14 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.remote.webdriver import WebDriver
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
+from config import BASE_UI_URL
 
 
 class LoginPage:
     def __init__(self, driver: WebDriver) -> None:
         """Создаёт объект страницы авторизации YouGile."""
         self.driver = driver
-        self.url = "https://ru.yougile.com/team/"
+        self.url = BASE_UI_URL
 
     def open(self) -> None:
         """Открывает страницу входа в систему."""
