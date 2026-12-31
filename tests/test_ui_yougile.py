@@ -1,18 +1,9 @@
 import allure
 import pytest
-from selenium import webdriver
 from selenium.webdriver.remote.webdriver import WebDriver
 from config import YOUGILE_LOGIN, YOUGILE_PASSWORD
 from pages.login_page import LoginPage
 from pages.workspace_page import WorkspacePage
-
-
-@pytest.fixture
-def driver():
-    browser = webdriver.Chrome()
-    browser.maximize_window()
-    yield browser
-    browser.quit()
 
 
 @pytest.mark.ui
